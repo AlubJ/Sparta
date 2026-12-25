@@ -23,6 +23,7 @@ SpartaEffectAddBurst(particleEffect, 0, particleType, 500, 0, 0, 0);
 SpartaEffectAddBurst(particleEffect, 1, particleType, 200, 5, 5, 5);
 SpartaEffectAddBurst(particleEffect, 2, particleType, 100, -5, 0, 5);
 SpartaEffectAddBurst(particleEffect, 3, particleType, 50, -5, 0, -5);
+SpartaEffectAddFunction(particleEffect, 3, show_debug_message, ["Hello from Sparta!"]);
 SpartaEffectAddBurst(particleEffect, 4, particleType, 50, -5, 0, -5);
 SpartaEffectAddBurst(particleEffect, 5, particleType, 50, -5, 0, -5);
 SpartaEffectAddBurst(particleEffect, 6, particleType, 50, -5, 0, -5);

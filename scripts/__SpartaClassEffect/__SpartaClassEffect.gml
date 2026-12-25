@@ -80,6 +80,24 @@ function __SpartaClassEffect() constructor
         });
     }
     
+    static AddFunction = function(_time, _function, _args = [])
+    {
+        if (!is_callable(_function))
+        {
+            __SpartaError("Function passed in is not valid.");
+        }
+        
+        array_push(__instructions, {
+            time: _time,
+            action: SPARTA_EFFECT_FUNCTION,
+            func: _function,
+            args: _args,
+        });
+        __dirty = true;
+        
+        return self;
+    }
+    
     static __AddInstruction = function(_instruction)
     {
         if (!__SpartaEnsureType(_instruction.type))
@@ -142,6 +160,12 @@ function __SpartaClassEffect() constructor
         var _i = 0;
         repeat (array_length(__instructions))
         {
+            if (__instructions[_i].action == SPARTA_EFFECT_FUNCTION)
+            {
+                _i++;
+                continue;
+            }
+            
             var _typeIndex = array_get_index(__types, __instructions[_i].type);
             
             var _instruction = variable_clone(__instructions[_i], 0);

@@ -2,6 +2,12 @@
 
 function __SpartaEffectFireInstruction(_system, _instance, _instruction)
 {
+    if (_instruction.action == SPARTA_EFFECT_FUNCTION)
+    {
+        method_call(_instruction.func, _instruction.args);
+        return;
+    }
+    
     var _emitter = new __SpartaClassEmitter(_system);
     
     _emitter.SetRegion(

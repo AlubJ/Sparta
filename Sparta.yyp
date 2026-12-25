@@ -116,6 +116,7 @@
     {"id":{"name":"SpartaBurst","path":"scripts/SpartaBurst/SpartaBurst.yy",},},
     {"id":{"name":"SpartaCleanUp","path":"scripts/SpartaCleanUp/SpartaCleanUp.yy",},},
     {"id":{"name":"SpartaEffectAddBurst","path":"scripts/SpartaEffectAddBurst/SpartaEffectAddBurst.yy",},},
+    {"id":{"name":"SpartaEffectAddFunction","path":"scripts/SpartaEffectAddFunction/SpartaEffectAddFunction.yy",},},
     {"id":{"name":"SpartaEffectAddStream","path":"scripts/SpartaEffectAddStream/SpartaEffectAddStream.yy",},},
     {"id":{"name":"SpartaEffectCreate","path":"scripts/SpartaEffectCreate/SpartaEffectCreate.yy",},},
     {"id":{"name":"SpartaEffectCreateFromStruct","path":"scripts/SpartaEffectCreateFromStruct/SpartaEffectCreateFromStruct.yy",},},

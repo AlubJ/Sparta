@@ -115,7 +115,7 @@ repeat (array_length(global.rooms))
     _i++;
 }
 
-var _demo = ArgparGet("demo");
+var _demo = -1//ArgparGet("demo");
 global.currentRoom = clamp(_demo, 0, array_length(global.rooms) - 1);
 
 // Goto demo room
