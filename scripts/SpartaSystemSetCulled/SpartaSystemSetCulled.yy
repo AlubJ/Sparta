@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"SpartaSystemSetCulled",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"SpartaSystemSetCulled",
+  "parent":{
+    "name":"Setters",
+    "path":"folders/Sparta/System/Setters.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -32,6 +32,8 @@ function __SpartaClassEmitter(_particleSystem) constructor
     
     __retired = false;
     
+    static __returnBounds = { x: 0, y: 0, z: 0, radius: 0, };
+    
     static __Activate = function()
     {
         if (__active)
@@ -391,6 +393,55 @@ function __SpartaClassEmitter(_particleSystem) constructor
         }
         
         return __particleSystem.__time >= __deathTime;
+    }
+    
+    static GetBoundingSphere = function()
+    {
+        if (!__SpartaEnsureType(__particleType))
+        {
+            __returnBounds.x = __endMatrix[12];
+            __returnBounds.y = __endMatrix[13];
+            __returnBounds.z = __endMatrix[14];
+            __returnBounds.radius = 0;
+            return __returnBounds;
+        }
+        
+        var _center = [ __endMatrix[12], __endMatrix[13], __endMatrix[14] ];
+        var _radius = __SpartaMatrixGetRegionRadius(__endMatrix);
+        
+        if (__dynamic)
+        {
+            var _startCenter = [__startMatrix[12], __startMatrix[13], __startMatrix[14]];
+            var _startRadius = __SpartaMatrixGetRegionRadius(__startMatrix);
+            var _d = point_distance_3d(_center[0], _center[1], _center[2], _startCenter[0], _startCenter[1], _startCenter[2]);
+            
+            if (_d + _startRadius > _radius)
+            {
+                if (_d + _radius <= _startRadius)
+                {
+                    _center = _startCenter;
+                    _radius = _startRadius;
+                }
+                else
+                {
+                    var _newRadius = (_d + _radius + _startRadius) * 0.5;
+                    var _t = (_newRadius - _radius) / max(_d, 0.0001);
+                    _center[0] += (_startCenter[0] - _center[0]) * _t;
+                    _center[1] += (_startCenter[1] - _center[1]) * _t;
+                    _center[2] += (_startCenter[2] - _center[2]) * _t;
+                    _radius = _newRadius;
+                }
+            }
+        }
+        
+        _radius += __particleType.__GetMaxTravelDistance();
+        _radius += __particleType.GetMaxRadius();
+        
+        __returnBounds.x = _center[0];
+        __returnBounds.y = _center[1];
+        __returnBounds.z = _center[2];
+        __returnBounds.radius = _radius;
+        return __returnBounds;
     }
     
     #endregion

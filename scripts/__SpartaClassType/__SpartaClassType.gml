@@ -518,6 +518,33 @@ function __SpartaClassType() constructor
         return variable_clone(__meshAmbientColor);
     }
     
+    static GetMaxRadius = function()
+    {
+        var _sizeClamp = __sizeClamp;
+        var _scale = __scale;
+        
+        var _maxScale = 0;
+        var _i = 0;
+        repeat (array_length(_scale))
+        {
+            _maxScale = max(_maxScale, abs(_scale[_i]));
+            _i++;
+        }
+        
+        return (_sizeClamp[1] * _maxScale) * 0.5;
+    }
+    
+    static __GetMaxTravelDistance = function()
+    {
+        var _maxLife = __life[1];
+        var _maxSpeed = __speed[1];
+        var _gravityMagnitude = point_distance_3d(0, 0, 0, __gravity[0], __gravity[1], __gravity[2]);
+        
+        // This is a worst-case bound, a particle might not be culled as soon as it's out of camera view
+        // but it's close enough.
+        return (_maxSpeed * _maxLife) + (0.5 * _gravityMagnitude * _maxLife * _maxLife);
+    }
+    
     #endregion
     
     #region Serialization

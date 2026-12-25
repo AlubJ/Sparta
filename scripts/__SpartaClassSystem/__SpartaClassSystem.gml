@@ -25,6 +25,7 @@ function __SpartaClassSystem(_batchSize) constructor
     
     __activeEmitters = [  ];
     __activeEffects = [  ];
+    __cullParticles = true;
     
     __particleCount = 0;
     __drawCalls = 0;
@@ -125,6 +126,16 @@ function __SpartaClassSystem(_batchSize) constructor
                 var _emitter = __activeEmitters[_i];
                 var _parentType = _emitter.__particleType;
                 
+                if (__cullParticles)
+                {
+                    var _emitterBounds = _emitter.GetBoundingSphere();
+                    if (!sphere_is_visible(_emitterBounds.x, _emitterBounds.y, _emitterBounds.z, _emitterBounds.radius))
+                    {
+                        _i++;
+                        continue;
+                    }
+                }
+                
                 if (_parentType.__childType != undefined)
                 {
                     if (_parentType.__childType.__type == SPARTA_TYPE_SPRITE)
@@ -173,6 +184,16 @@ function __SpartaClassSystem(_batchSize) constructor
             {
                 var _emitter = __activeEmitters[_i];
                 var _particleType = _emitter.__particleType;
+                
+                if (__cullParticles)
+                {
+                    var _emitterBounds = _emitter.GetBoundingSphere();
+                    if (!sphere_is_visible(_emitterBounds.x, _emitterBounds.y, _emitterBounds.z, _emitterBounds.radius))
+                    {
+                        _i++;
+                        continue;
+                    }
+                }
                 
                 if (_particleType.__type == SPARTA_TYPE_MESH)
                 {
@@ -290,6 +311,16 @@ function __SpartaClassSystem(_batchSize) constructor
     static GetPause = function()
     {
         return __paused;
+    }
+    
+    static SetCulled = function(_culled)
+    {
+        __cullParticles = _culled;
+    }
+    
+    static GetCulled = function()
+    {
+        return __cullParticles;
     }
     
     static GetDrawCalls = function()
